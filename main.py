@@ -20,7 +20,7 @@ def guarded_run() -> dict:
         (landing / "entry.txt").write_text(excuse, encoding="utf-8")
         return {"ok": True, "chars": n}
     except OSError as problem:
-        return {"ok": False, "error": str(problem)}
+        return {"ok": False, "error": str(problem)[:120]}
 
 
 if __name__ == "__main__":
